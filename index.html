@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="In Loving Memory of Mr. Ekow Mensah — a life of wisdom, devotion and enduring grace. 1951–2026.">
+  <title>In Loving Memory · Mr. Ekow Mensah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=thirty-billion-1">
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Background Canvas for Premium Effects -->
+<canvas id="bgCanvas" class="bg-canvas"></canvas>
+
+<!-- Atmospheric layers -->
+<div class="atm-grain" aria-hidden="true"></div>
+<div class="atm-radial" aria-hidden="true"></div>
+<div class="atm-grid" aria-hidden="true"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="site-nav" id="top">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">
+      <span class="logo-monogram">EM</span>
+      <div class="logo-text">
+        <span class="logo-name">Ekow Mensah</span>
+        <span class="logo-dates">1951 – 2026</span>
+      </div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#tributes">Tributes</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#candle" class="nav-cta">Light a candle</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="about">
+  <div class="hero-inner">
+
+    <div class="hero-portrait-col">
+      <div class="portrait-wrap" aria-label="Portrait of Mr. Ekow Mensah">
+        <div class="p-ring r1"></div>
+        <div class="p-ring r2"></div>
+        <div class="p-ring r3"></div>
+        <span class="adinkra-float af1" aria-hidden="true">✦</span>
+        <span class="adinkra-float af2" aria-hidden="true">☽</span>
+        <span class="adinkra-float af3" aria-hidden="true">✦</span>
+        <div class="portrait-medallion">
+          <img src="grandpa.jpg" alt="Portrait of Mr. Ekow Mensah" class="medallion-photo">
+          <div class="medallion-kente" aria-hidden="true"></div>
+          <div class="medallion-glow" aria-hidden="true"></div>
+        </div>
+        <div class="portrait-caption-strip">
+          <div class="caption-bar"></div>
+          <span>Forever cherished</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-copy-col">
+      <div class="hero-content reveal">
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow-dash"></span>
+          <p class="hero-eyebrow">In Loving Memory</p>
+        </div>
+        <h1 class="hero-name">
+          <span class="name-pre">Mr.</span>
+          Ekow<br><em>Mensah</em>
+        </h1>
+        <div class="life-stats">
+          <div class="stat-item">
+            <span class="stat-val">1951</span>
+            <span class="stat-key">Born</span>
+          </div>
+          <span class="stat-div" aria-hidden="true"></span>
+          <div class="stat-item">
+            <span class="stat-val">75</span>
+            <span class="stat-key">Years</span>
+          </div>
+          <span class="stat-div" aria-hidden="true"></span>
+          <div class="stat-item">
+            <span class="stat-val">Father</span>
+            <span class="stat-key">Husband · Leader</span>
+          </div>
+        </div>
+        <div class="hero-legacy-note">
+          <span class="legacy-rule"></span>
+          <span>A private digital memorial crafted with dignity, restraint, and enduring grace.</span>
+        </div>
+        <p class="hero-verse">
+          "He walked gently upon this earth,<br>
+          and left every soul he touched<br>
+          richer for the meeting."
+        </p>
+        <div class="hero-actions">
+          <a href="#tributes" class="btn btn-primary">Share a tribute</a>
+          <a href="#candle" class="btn btn-glass">Light a candle</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="hero-ledger" aria-hidden="true">
+    <span>Wisdom</span>
+    <span>Devotion</span>
+    <span>Grace</span>
+    <span>Legacy</span>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span class="scroll-label">Scroll</span>
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<!-- ═══ QUOTE BAND ═══ -->
+<section class="quote-band">
+  <div class="kente-rail kente-rail--top" aria-hidden="true">
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+  </div>
+  <div class="quote-inner reveal">
+    <div class="big-quote-mark" aria-hidden="true">"</div>
+    <blockquote class="life-verse">
+      <p>A man of wisdom, devotion, and enduring grace. He raised generations with patience, led with quiet authority, and loved without condition. His name shall echo as long as we gather.</p>
+      <cite>— The Family of Mr. Ekow Mensah</cite>
+    </blockquote>
+  </div>
+  <div class="kente-rail kente-rail--bot" aria-hidden="true">
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+    <span class="kr kr-y"></span><span class="kr kr-g"></span><span class="kr kr-r"></span>
+  </div>
+</section>
+
+<!-- ═══ TRIBUTES ═══ -->
+<section class="section tributes-section" id="tributes">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Words from those who loved him</p>
+      <h2 class="section-title">Tribute Wall</h2>
+      <p class="section-lead">Share a memory, a prayer, or a word of gratitude for a life beautifully lived.</p>
+    </div>
+    <div class="tributes-layout">
+      <div class="tribute-form-wrap reveal">
+        <div class="form-card" id="tribute-form">
+          <div class="form-card-accent"></div>
+          <h3>Leave a tribute</h3>
+          <p>A word of memory, comfort, or gratitude.</p>
+          <form id="tributeForm" novalidate>
+            <div class="field-group">
+              <label for="tributeName">Your name</label>
+              <input type="text" id="tributeName" name="name" placeholder="Full name" required autocomplete="name">
+            </div>
+            <div class="field-group">
+              <label for="tributeRelation">Relationship to Mr. Mensah</label>
+              <input type="text" id="tributeRelation" name="relationship" placeholder="e.g. Son, Colleague, Friend">
+            </div>
+            <div class="field-group">
+              <label for="tributeMessage">Your tribute</label>
+              <textarea id="tributeMessage" name="message" rows="5" placeholder="Write your tribute…" required></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Post tribute</button>
+            <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <div class="tribute-wall reveal delay-1" id="tributeWall"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="section gallery-section" id="gallery">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Moments held close</p>
+      <h2 class="section-title">Photo Gallery</h2>
+      <p class="section-lead">A living collection of photographs — add your own memories below.</p>
+    </div>
+    <div class="gallery-upload-bar reveal">
+      <div class="upload-text">
+        <h3>Add a memory</h3>
+        <p>Preview photographs on this device.</p>
+      </div>
+      <label class="btn btn-glass" for="photoUpload">Choose photos</label>
+      <input class="sr-only" id="photoUpload" type="file" accept="image/*" multiple>
+    </div>
+    <div class="gallery-grid reveal delay-1" id="galleryGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE ═══ -->
+<section class="section service-section" id="service">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Farewell gathering</p>
+      <h2 class="section-title">Funeral Service</h2>
+      <p class="section-lead">The family will share full arrangements shortly. This page will be updated.</p>
+    </div>
+    <div class="detail-tiles reveal">
+      <div class="detail-tile">
+        <div class="tile-icon" aria-hidden="true">📅</div>
+        <span class="tile-label">Date</span>
+        <strong>To be announced</strong>
+      </div>
+      <div class="detail-tile">
+        <div class="tile-icon" aria-hidden="true">📍</div>
+        <span class="tile-label">Venue</span>
+        <strong>To be announced</strong>
+      </div>
+      <div class="detail-tile">
+        <div class="tile-icon" aria-hidden="true">🕐</div>
+        <span class="tile-label">Time</span>
+        <strong>To be announced</strong>
+      </div>
+      <div class="detail-tile">
+        <div class="tile-icon" aria-hidden="true">👔</div>
+        <span class="tile-label">Dress Code</span>
+        <strong>To be announced</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CANDLE — full atmospheric section ═══ -->
+<section class="candle-section" id="candle">
+  <div class="candle-bg-particles" aria-hidden="true">
+    <span class="cp cp1"></span>
+    <span class="cp cp2"></span>
+    <span class="cp cp3"></span>
+    <span class="cp cp4"></span>
+    <span class="cp cp5"></span>
+    <span class="cp cp6"></span>
+  </div>
+
+  <div class="candle-content reveal">
+    <p class="section-eyebrow">A quiet light</p>
+    <h2 class="candle-title" id="candleHeading">Light a candle</h2>
+    <p class="candle-lead" id="candleSubtext">Offer a gentle light in his memory. Let it burn for him.</p>
+
+    <div class="candle-scene" id="candleScene" aria-hidden="true">
+      <div class="candle-flame" id="candleFlame">
+        <div class="flame-outer"></div>
+        <div class="flame-mid"></div>
+        <div class="flame-inner"></div>
+        <div class="flame-tip"></div>
+        <div class="flame-base"></div>
+      </div>
+      <div class="wick-ember" id="wickEmber"></div>
+      <div class="candle-wick"></div>
+      <div class="candle-body">
+        <div class="candle-shine"></div>
+        <div class="candle-drip d1"></div>
+        <div class="candle-drip d2"></div>
+        <div class="candle-drip d3"></div>
+      </div>
+      <div class="candle-plate"></div>
+      <div class="candle-halo" id="candleHalo"></div>
+    </div>
+
+    <button class="btn btn-candle" id="lightCandle" type="button">🕯️ Light the candle</button>
+
+    <div class="candle-tally">
+      <span class="tally-number" id="candleCount">0</span>
+      <span class="tally-label">candles lit in his memory</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-kente" aria-hidden="true">
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+    <span class="kr kr-r"></span><span class="kr kr-g"></span><span class="kr kr-y"></span>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-adinkra" aria-hidden="true" data-speed="1.2">✦</div>
+    <p class="footer-sub-top reveal">Created in loving memory of</p>
+    <p class="footer-name reveal delay-1">Mr. Ekow Mensah</p>
+    <p class="footer-dates reveal delay-2">1951 – 2026</p>
+    <p class="footer-sentiment reveal delay-3">With gratitude and love</p>
+    <div class="footer-rule" aria-hidden="true"></div>
+    <p class="footer-credit">May his memory be eternal</p>
+  </div>
+</footer>
+
+<!-- Animation Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script type="module" src="script.js?v=thirty-billion-1"></script>
+</body>
+</html>
