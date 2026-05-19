@@ -40,6 +40,7 @@
     <ul class="nav-links" id="navLinks" role="list">
       <li><a href="#about">About</a></li>
       <li><a href="#tributes">Tributes</a></li>
+      <li><a href="#video-tributes">Video</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#service">Service</a></li>
       <li><a href="#candle" class="nav-cta">Light a candle</a></li>
@@ -90,13 +91,13 @@
           </div>
           <span class="stat-div" aria-hidden="true"></span>
           <div class="stat-item">
-            <span class="stat-val">75</span>
+            <span class="stat-val">74</span>
             <span class="stat-key">Years</span>
           </div>
           <span class="stat-div" aria-hidden="true"></span>
           <div class="stat-item">
             <span class="stat-val">Father</span>
-            <span class="stat-key">Husband · Leader</span>
+            <span class="stat-key">Brother · Leader</span>
           </div>
         </div>
         <div class="hero-legacy-note">
@@ -109,8 +110,14 @@
           richer for the meeting."
         </p>
         <div class="hero-actions">
-          <a href="#tributes" class="btn btn-primary">Share a tribute</a>
-          <a href="#candle" class="btn btn-glass">Light a candle</a>
+          <a href="#tributes" class="btn btn-primary">
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Share a tribute</span>
+          </a>
+          <a href="#candle" class="btn btn-glass">
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-5.5 5-10 5-10Z"/><path d="M12 13a2 2 0 0 0 2-2c0-1.5-2-4-2-4s-2 2.5-2 4a2 2 0 0 0 2 2Z"/><path d="M9 22h6"/></svg>
+            <span>Light a candle</span>
+          </a>
         </div>
       </div>
     </div>
@@ -186,12 +193,56 @@
               <label for="tributeMessage">Your tribute</label>
               <textarea id="tributeMessage" name="message" rows="5" placeholder="Write your tribute…" required></textarea>
             </div>
-            <button class="btn btn-primary btn-full" type="submit">Post tribute</button>
+            <button class="btn btn-primary btn-full" type="submit">
+              <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Post tribute</span>
+            </button>
             <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
       <div class="tribute-wall reveal delay-1" id="tributeWall"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO TRIBUTES ═══ -->
+<section class="section video-tributes-section" id="video-tributes">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Recorded memories</p>
+      <h2 class="section-title">Video Tributes</h2>
+      <p class="section-lead">Upload a short recording for the family to keep, revisit, and share.</p>
+    </div>
+    <div class="video-tributes-layout">
+      <div class="video-form-card reveal">
+        <h3>Share a video tribute</h3>
+        <p>Recommended length: under two minutes. MP4, WebM, MOV, or M4V.</p>
+        <form id="videoTributeForm" novalidate>
+          <div class="field-group">
+            <label for="videoTributeName">Your name</label>
+            <input type="text" id="videoTributeName" name="name" placeholder="Full name" required autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label for="videoTributeRelation">Relationship to Mr. Mensah</label>
+            <input type="text" id="videoTributeRelation" name="relationship" placeholder="e.g. Son, Friend, Colleague">
+          </div>
+          <div class="field-group">
+            <label for="videoTributeMessage">Short note</label>
+            <textarea id="videoTributeMessage" name="message" rows="4" placeholder="Add a brief note for the family"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="videoTributeFile">Video file</label>
+            <input type="file" id="videoTributeFile" name="video" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" required>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+            <span>Upload video</span>
+          </button>
+          <p class="form-note" id="videoFormNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="video-wall reveal delay-1" id="videoTributeWall"></div>
     </div>
   </div>
 </section>
@@ -204,14 +255,24 @@
       <h2 class="section-title">Photo Gallery</h2>
       <p class="section-lead">A living collection of photographs — add your own memories below.</p>
     </div>
-    <div class="gallery-upload-bar reveal">
+    <form class="gallery-upload-bar reveal" id="photoForm" novalidate>
       <div class="upload-text">
         <h3>Add a memory</h3>
-        <p>Preview photographs on this device.</p>
+        <p>Photos are reviewed before appearing publicly.</p>
       </div>
-      <label class="btn btn-glass" for="photoUpload">Choose photos</label>
-      <input class="sr-only" id="photoUpload" type="file" accept="image/*" multiple>
-    </div>
+      <input type="text" id="photoName" name="name" placeholder="Your name">
+      <input type="text" id="photoCaption" name="caption" placeholder="Short caption">
+      <label class="btn btn-glass" for="photoUpload">
+        <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+        <span>Choose photo</span>
+      </label>
+      <input class="sr-only" id="photoUpload" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <button class="btn btn-primary" type="submit">
+        <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8 12 3 7 8"/><path d="M12 3v12"/></svg>
+        <span>Submit photo</span>
+      </button>
+      <p class="form-note" id="photoFormNote" role="status" aria-live="polite"></p>
+    </form>
     <div class="gallery-grid reveal delay-1" id="galleryGrid" aria-live="polite"></div>
   </div>
 </section>
@@ -226,22 +287,30 @@
     </div>
     <div class="detail-tiles reveal">
       <div class="detail-tile">
-        <div class="tile-icon" aria-hidden="true">📅</div>
+        <div class="tile-icon" aria-hidden="true">
+          <svg class="lucide-icon" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+        </div>
         <span class="tile-label">Date</span>
         <strong>To be announced</strong>
       </div>
       <div class="detail-tile">
-        <div class="tile-icon" aria-hidden="true">📍</div>
+        <div class="tile-icon" aria-hidden="true">
+          <svg class="lucide-icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
         <span class="tile-label">Venue</span>
         <strong>To be announced</strong>
       </div>
       <div class="detail-tile">
-        <div class="tile-icon" aria-hidden="true">🕐</div>
+        <div class="tile-icon" aria-hidden="true">
+          <svg class="lucide-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
         <span class="tile-label">Time</span>
         <strong>To be announced</strong>
       </div>
       <div class="detail-tile">
-        <div class="tile-icon" aria-hidden="true">👔</div>
+        <div class="tile-icon" aria-hidden="true">
+          <svg class="lucide-icon" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47A1 1 0 0 0 3.85 10H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
+        </div>
         <span class="tile-label">Dress Code</span>
         <strong>To be announced</strong>
       </div>
@@ -285,7 +354,10 @@
       <div class="candle-halo" id="candleHalo"></div>
     </div>
 
-    <button class="btn btn-candle" id="lightCandle" type="button">🕯️ Light the candle</button>
+    <button class="btn btn-candle" id="lightCandle" type="button">
+      <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-5.5 5-10 5-10Z"/><path d="M12 13a2 2 0 0 0 2-2c0-1.5-2-4-2-4s-2 2.5-2 4a2 2 0 0 0 2 2Z"/><path d="M9 22h6"/></svg>
+      <span>Light the candle</span>
+    </button>
 
     <div class="candle-tally">
       <span class="tally-number" id="candleCount">0</span>
@@ -322,6 +394,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-<script type="module" src="script.js?v=thirty-billion-1"></script>
+<script type="module" src="script.js?v=video-tributes-1"></script>
 </body>
 </html>

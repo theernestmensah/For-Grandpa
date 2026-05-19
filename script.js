@@ -1,6 +1,10 @@
 const TRIBUTE_KEY = "ekowMensahTributes_v5_clear";
+const VIDEO_TRIBUTE_KEY = "ekowMensahVideoTributes_v1";
+const PHOTO_KEY = "ekowMensahPhotos_v1";
 const CANDLE_KEY = "ekowMensahCandles_v4";
 const CANDLE_LIT_KEY = "ekowMensahCandleLit_v4";
+const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
+const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 const sampleTributes = [];
 
@@ -14,6 +18,8 @@ const galleryData = [
 const state = {
   firebaseOnline: false,
   tributes: sampleTributes,
+  videoTributes: [],
+  photos: [],
   candles: 0
 };
 
@@ -22,6 +28,11 @@ let firebaseApi = null;
 const tributeForm = document.getElementById("tributeForm");
 const tributeWall = document.getElementById("tributeWall");
 const formNote = document.getElementById("formNote");
+const videoTributeForm = document.getElementById("videoTributeForm");
+const videoTributeWall = document.getElementById("videoTributeWall");
+const videoFormNote = document.getElementById("videoFormNote");
+const photoForm = document.getElementById("photoForm");
+const photoFormNote = document.getElementById("photoFormNote");
 const lightCandle = document.getElementById("lightCandle");
 const candleCount = document.getElementById("candleCount");
 const photoUpload = document.getElementById("photoUpload");
@@ -69,6 +80,46 @@ function readLocalTributes() {
 
 function saveLocalTributes(list) {
   localStorage.setItem(TRIBUTE_KEY, JSON.stringify(list));
+}
+
+function readLocalVideoTributes() {
+  try {
+    const raw = localStorage.getItem(VIDEO_TRIBUTE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  localStorage.setItem(VIDEO_TRIBUTE_KEY, JSON.stringify([]));
+  return [];
+}
+
+function saveLocalVideoTributes(list) {
+  localStorage.setItem(VIDEO_TRIBUTE_KEY, JSON.stringify(list));
+}
+
+function readLocalPhotos() {
+  try {
+    const raw = localStorage.getItem(PHOTO_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  localStorage.setItem(PHOTO_KEY, JSON.stringify([]));
+  return [];
+}
+
+function saveLocalPhotos(list) {
+  localStorage.setItem(PHOTO_KEY, JSON.stringify(list));
+}
+
+function backendAvailable() {
+  return window.location.protocol !== "file:";
+}
+
+async function apiFetch(path, options) {
+  const response = await fetch(path, {
+    headers: { "Content-Type": "application/json", ...(options?.headers || {}) },
+    ...options
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || "Request failed.");
+  return payload;
 }
 
 function readLocalCandles() {
@@ -142,9 +193,83 @@ function renderTributes() {
   }).join("");
 }
 
+async function loadTributes() {
+  state.tributes = readLocalTributes();
+  renderTributes();
+
+  if (!backendAvailable()) return;
+
+  try {
+    const payload = await apiFetch("/api/tributes");
+    state.tributes = payload.tributes || [];
+    saveLocalTributes(state.tributes);
+    renderTributes();
+  } catch (_) {
+    renderTributes();
+  }
+}
+
+function renderVideoTributes() {
+  if (!videoTributeWall) return;
+  if (!state.videoTributes.length) {
+    videoTributeWall.innerHTML = `
+      <div class="video-empty">
+        <span class="empty-mark">REC</span>
+        <p>No video tributes have been uploaded yet.</p>
+        <small>Recordings will appear here after upload.</small>
+      </div>
+    `;
+    return;
+  }
+
+  videoTributeWall.innerHTML = state.videoTributes.map(video => `
+    <article class="video-card">
+      <video controls preload="metadata" src="${escapeHtml(video.videoUrl)}"></video>
+      <div class="video-card-body">
+        <strong>${escapeHtml(video.name)}</strong>
+        <span>${escapeHtml(video.relationship || "Loved one")} · ${escapeHtml(video.date || "")}</span>
+        ${video.message ? `<p>${escapeHtml(video.message)}</p>` : ""}
+      </div>
+    </article>
+  `).join("");
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read the selected file."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function loadVideoTributes() {
+  state.videoTributes = readLocalVideoTributes();
+  renderVideoTributes();
+
+  if (!backendAvailable()) return;
+
+  try {
+    const payload = await apiFetch("/api/video-tributes");
+    state.videoTributes = payload.videoTributes || [];
+    saveLocalVideoTributes(state.videoTributes);
+    renderVideoTributes();
+  } catch (_) {
+    renderVideoTributes();
+  }
+}
+
 function updateCandleCount(count) {
   state.candles = Number(count) || 0;
   if (candleCount) candleCount.textContent = state.candles.toLocaleString();
+}
+
+function setCandleButtonLabel(label) {
+  if (!lightCandle) return;
+  lightCandle.innerHTML = `
+    <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-5.5 5-10 5-10Z"/><path d="M12 13a2 2 0 0 0 2-2c0-1.5-2-4-2-4s-2 2.5-2 4a2 2 0 0 0 2 2Z"/><path d="M9 22h6"/></svg>
+    <span>${label}</span>
+  `;
 }
 
 function applyLitState(lit) {
@@ -152,36 +277,49 @@ function applyLitState(lit) {
   candleScene.classList.add("is-lit");
   if (candleHeading) candleHeading.textContent = "A flame burns for him";
   if (candleSubtext) candleSubtext.textContent = "Your light joins many others in his memory.";
-  lightCandle.textContent = "Candle lit";
+  setCandleButtonLabel("Candle lit");
   lightCandle.disabled = true;
   lightCandle.classList.add("lit");
 }
 
 function renderGallery() {
   if (!galleryGrid) return;
-  galleryGrid.innerHTML = galleryData.map((g, i) => `
+  const approvedPhotos = state.photos.map(photo => `
+    <figure class="gallery-item">
+      <img src="${escapeHtml(photo.imageUrl)}" alt="${escapeHtml(photo.caption || "Memory photo of Mr. Ekow Mensah")}">
+      <figcaption class="gallery-caption">
+        ${photo.caption ? `<strong>${escapeHtml(photo.caption)}</strong>` : ""}
+        ${photo.name ? `<span>${escapeHtml(photo.name)}</span>` : ""}
+      </figcaption>
+    </figure>
+  `);
+
+  const placeholders = galleryData.map((g, i) => `
     <figure class="gallery-item">
       <div class="gallery-placeholder">
         <div class="g-num">${String(i + 1).padStart(2, "0")}</div>
         <span class="g-lbl">${g.label}</span>
       </div>
     </figure>
-  `).join("");
+  `);
+
+  galleryGrid.innerHTML = [...approvedPhotos, ...placeholders].join("");
 }
 
-function addUploadedPhotos(files) {
-  if (!galleryGrid) return;
-  Array.from(files).forEach(file => {
-    if (!file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const fig = document.createElement("figure");
-      fig.className = "gallery-item";
-      fig.innerHTML = `<img src="${reader.result}" alt="Memory photo of Mr. Ekow Mensah">`;
-      galleryGrid.prepend(fig);
-    };
-    reader.readAsDataURL(file);
-  });
+async function loadPhotos() {
+  state.photos = readLocalPhotos();
+  renderGallery();
+
+  if (!backendAvailable()) return;
+
+  try {
+    const payload = await apiFetch("/api/photos");
+    state.photos = payload.photos || [];
+    saveLocalPhotos(state.photos);
+    renderGallery();
+  } catch (_) {
+    renderGallery();
+  }
 }
 
 function sparkCandle() {
@@ -212,32 +350,143 @@ tributeForm?.addEventListener("submit", async event => {
     return;
   }
 
-  formNote.textContent = "Placing your tribute on the wall...";
+  formNote.textContent = "Submitting your tribute for review...";
   formNote.style.color = "var(--gold-bright)";
 
   try {
-    if (state.firebaseOnline) {
-      const api = await loadFirebaseApi();
-      state.tributes = await api.saveFirebaseTribute({ name, relationship, message });
+    if (backendAvailable()) {
+      await apiFetch("/api/tributes", {
+        method: "POST",
+        body: JSON.stringify({ name, relationship, message })
+      });
     } else {
       const tribute = {
         name,
         relationship,
         message,
+        status: "pending",
         date: new Date().toLocaleDateString("en", { month: "short", year: "numeric" })
       };
-      state.tributes = [tribute, ...readLocalTributes()];
-      saveLocalTributes(state.tributes);
+      saveLocalTributes([tribute, ...readLocalTributes()]);
     }
 
-    renderTributes();
     tributeForm.reset();
-    formNote.textContent = state.firebaseOnline
-      ? "Your tribute is now live for every visitor."
-      : "Your tribute has been added on this device.";
+    formNote.textContent = "Thank you. Your tribute has been submitted for review.";
+    formNote.style.color = "var(--gold-bright)";
   } catch (error) {
     formNote.textContent = error.message || "We could not post that tribute just now.";
     formNote.style.color = "#e07a5f";
+  }
+});
+
+videoTributeForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const data = new FormData(videoTributeForm);
+  const name = String(data.get("name") || "").trim();
+  const relationship = String(data.get("relationship") || "").trim();
+  const message = String(data.get("message") || "").trim();
+  const file = data.get("video");
+
+  if (!name || !(file instanceof File) || !file.size) {
+    videoFormNote.textContent = "Please add your name and choose a video.";
+    videoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    videoFormNote.textContent = "Please choose a valid video file.";
+    videoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  if (file.size > MAX_VIDEO_BYTES) {
+    videoFormNote.textContent = "Please choose a video under 80MB.";
+    videoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  if (!backendAvailable()) {
+    videoFormNote.textContent = "Video uploads need the backend server running.";
+    videoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  videoFormNote.textContent = "Uploading your video tribute...";
+  videoFormNote.style.color = "var(--gold-bright)";
+
+  try {
+    const videoData = await fileToDataUrl(file);
+    await apiFetch("/api/video-tributes", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        relationship,
+        message,
+        fileName: file.name,
+        videoData
+      })
+    });
+
+    videoTributeForm.reset();
+    videoFormNote.textContent = "Thank you. Your video tribute has been submitted for review.";
+    videoFormNote.style.color = "var(--gold-bright)";
+  } catch (error) {
+    videoFormNote.textContent = error.message || "We could not upload that video.";
+    videoFormNote.style.color = "#e07a5f";
+  }
+});
+
+photoForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const data = new FormData(photoForm);
+  const name = String(data.get("name") || "").trim();
+  const caption = String(data.get("caption") || "").trim();
+  const file = data.get("photo");
+
+  if (!(file instanceof File) || !file.size) {
+    photoFormNote.textContent = "Please choose a photo.";
+    photoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    photoFormNote.textContent = "Please choose a JPG, PNG, or WebP photo.";
+    photoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  if (file.size > MAX_PHOTO_BYTES) {
+    photoFormNote.textContent = "Please choose a photo under 8MB.";
+    photoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  if (!backendAvailable()) {
+    photoFormNote.textContent = "Photo submissions need the backend server running.";
+    photoFormNote.style.color = "#e07a5f";
+    return;
+  }
+
+  photoFormNote.textContent = "Submitting your photo for review...";
+  photoFormNote.style.color = "var(--gold-bright)";
+
+  try {
+    const photoData = await fileToDataUrl(file);
+    await apiFetch("/api/photos", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        caption,
+        fileName: file.name,
+        photoData
+      })
+    });
+    photoForm.reset();
+    photoFormNote.textContent = "Thank you. Your photo has been submitted for review.";
+    photoFormNote.style.color = "var(--gold-bright)";
+  } catch (error) {
+    photoFormNote.textContent = error.message || "We could not submit that photo.";
+    photoFormNote.style.color = "#e07a5f";
   }
 });
 
@@ -261,11 +510,6 @@ lightCandle?.addEventListener("click", async () => {
   }
 
   sparkCandle();
-});
-
-photoUpload?.addEventListener("change", event => {
-  addUploadedPhotos(event.target.files);
-  event.target.value = "";
 });
 
 navToggle?.addEventListener("click", () => {
@@ -415,10 +659,11 @@ window.addEventListener("resize", initCanvas);
 initCanvas();
 animateCanvas();
 
-renderGallery();
-state.tributes = readLocalTributes();
+state.photos = readLocalPhotos();
 state.candles = readLocalCandles();
-renderTributes();
+loadTributes();
+loadPhotos();
+loadVideoTributes();
 updateCandleCount(state.candles);
 setLiveStatus(false);
 if (isCandleLit()) applyLitState(true);

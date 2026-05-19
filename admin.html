@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Private Access &middot; Ekow Mensah Memorial</title>
+  <link rel="stylesheet" href="styles.css?v=thirty-billion-1">
+  <style>
+    body {
+      min-height: 100vh;
+      padding: 2rem;
+      background:
+        linear-gradient(180deg, rgba(244, 230, 200, 0.04), transparent 34rem),
+        var(--obsidian);
+    }
+
+    .review-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 1px solid var(--line-gold);
+    }
+
+    .review-top h1 {
+      max-width: 760px;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 0.92;
+      color: var(--champagne);
+    }
+
+    .review-auth {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: stretch;
+      margin: 1.5rem 0;
+      border: 1px solid var(--line-gold);
+      background: rgba(8, 7, 6, 0.72);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.24);
+    }
+
+    .auth-panel {
+      padding: 1.2rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .auth-label {
+      font-family: var(--ui);
+      color: rgba(244, 230, 200, 0.48);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .auth-title {
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      line-height: 1;
+    }
+
+    .auth-copy {
+      max-width: 620px;
+      color: var(--champagne-dim);
+      font-family: var(--ui);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .auth-controls {
+      padding: 1rem;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+      border-left: 1px solid var(--line-gold);
+    }
+
+    .admin-chip {
+      display: flex;
+      min-height: 46px;
+      align-items: center;
+      color: var(--champagne-dim);
+      font-family: var(--ui);
+      font-size: 0.84rem;
+      border: 1px solid var(--line-gold);
+      padding: 0.8rem 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .review-status {
+      color: var(--champagne-dim);
+      font-family: var(--ui);
+      margin-bottom: 1rem;
+    }
+
+    .review-grid {
+      display: grid;
+      gap: 1px;
+      background: var(--line-gold);
+      border: 1px solid var(--line-gold);
+    }
+
+    .review-grid:empty {
+      display: none;
+    }
+
+    .review-empty {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-gold);
+      color: var(--champagne-dim);
+      font-family: var(--ui);
+      text-align: center;
+      padding: 2rem;
+      background: rgba(8, 7, 6, 0.56);
+    }
+
+    .review-card {
+      background: #080706;
+      padding: 1.35rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .review-card h2 {
+      font-family: var(--serif);
+      color: var(--champagne);
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .review-card p {
+      color: var(--champagne-dim);
+    }
+
+    .review-meta {
+      font-family: var(--ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 230, 200, 0.5);
+      margin-bottom: 0.75rem;
+    }
+
+    .review-media {
+      margin-top: 1rem;
+      max-width: 420px;
+    }
+
+    .review-media img,
+    .review-media video {
+      width: 100%;
+      border: 1px solid var(--line-gold);
+      background: #000;
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .review-actions button {
+      min-width: 96px;
+    }
+
+    .review-actions button:disabled {
+      opacity: 0.48;
+      cursor: wait;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 1rem;
+      }
+
+      .review-top,
+      .review-card,
+      .review-auth {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .auth-controls {
+        min-width: 0;
+        border-left: 0;
+        border-top: 1px solid var(--line-gold);
+      }
+
+      .review-actions {
+        width: 100%;
+      }
+
+      .review-actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="review-shell">
+    <section class="review-top">
+      <div>
+        <p class="section-eyebrow">Private access</p>
+        <h1 id="pageTitle">Private Access</h1>
+      </div>
+      <a class="btn btn-glass" href="/">
+        <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Back to site</span>
+      </a>
+    </section>
+
+    <section class="review-auth" aria-label="Admin authentication">
+      <div class="auth-panel">
+        <span class="auth-label">Restricted area</span>
+        <h2 class="auth-title">Approved Google accounts only.</h2>
+        <p class="auth-copy">This area is reserved for the approved family administrators.</p>
+      </div>
+      <div class="auth-controls">
+        <button class="btn btn-primary" id="googleSignIn" type="button">
+          <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+          <span>Sign in with Google</span>
+        </button>
+        <button class="btn btn-glass" id="signOut" type="button" hidden>
+          <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Sign out</span>
+        </button>
+        <span class="admin-chip" id="adminChip">Not signed in</span>
+      </div>
+    </section>
+
+    <p class="review-status" id="reviewStatus">Sign in with an approved Google account to continue.</p>
+    <section class="review-grid" id="reviewGrid"></section>
+    <section class="review-empty" id="reviewEmpty">Private access is required.</section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut as firebaseSignOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARgVT6oBruzuw8AaVgrIGmYJB80TAkTjg",
+      authDomain: "grandpaekow-b2a85.firebaseapp.com",
+      projectId: "grandpaekow-b2a85",
+      storageBucket: "grandpaekow-b2a85.firebasestorage.app",
+      messagingSenderId: "1042797387963",
+      appId: "1:1042797387963:web:c8ed3133933eb600c6899e",
+      measurementId: "G-P443STFB36"
+    };
+
+    const allowedAdmins = new Set([
+      "eanmensah@gmail.com",
+      "uriahmensah@gmail.com"
+    ]);
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const googleSignIn = document.getElementById("googleSignIn");
+    const signOutButton = document.getElementById("signOut");
+    const adminChip = document.getElementById("adminChip");
+    const pageTitle = document.getElementById("pageTitle");
+    const reviewStatus = document.getElementById("reviewStatus");
+    const reviewGrid = document.getElementById("reviewGrid");
+    const reviewEmpty = document.getElementById("reviewEmpty");
+
+    let currentUser = null;
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    async function adminFetch(path, options = {}) {
+      if (!currentUser) throw new Error("Please sign in first.");
+      const idToken = await currentUser.getIdToken();
+      const response = await fetch(path, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${idToken}`,
+          ...(options.headers || {})
+        }
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Request failed.");
+      return payload;
+    }
+
+    function mediaHtml(item) {
+      if (item.type === "photo") {
+        return `<div class="review-media"><img src="${escapeHtml(item.imageUrl)}" alt=""></div>`;
+      }
+      if (item.type === "video") {
+        return `<div class="review-media"><video src="${escapeHtml(item.videoUrl)}" controls preload="metadata"></video></div>`;
+      }
+      return "";
+    }
+
+    function renderQueue(items) {
+      if (!items.length) {
+        reviewGrid.innerHTML = "";
+        reviewEmpty.hidden = false;
+        reviewEmpty.textContent = "No pending submissions right now.";
+        reviewStatus.textContent = "No pending submissions right now.";
+        return;
+      }
+
+      reviewEmpty.hidden = true;
+      reviewStatus.textContent = `${items.length} pending submission${items.length === 1 ? "" : "s"}.`;
+      reviewGrid.innerHTML = items.map(item => `
+        <article class="review-card">
+          <div>
+            <div class="review-meta">${escapeHtml(item.type)} &middot; ${escapeHtml(item.date || "")}</div>
+            <h2>${escapeHtml(item.name || "Unnamed submission")}</h2>
+            ${item.relationship ? `<p>${escapeHtml(item.relationship)}</p>` : ""}
+            ${item.message ? `<p>${escapeHtml(item.message)}</p>` : ""}
+            ${item.caption ? `<p>${escapeHtml(item.caption)}</p>` : ""}
+            ${mediaHtml(item)}
+          </div>
+          <div class="review-actions">
+            <button class="btn btn-primary" data-action="approved" data-type="${escapeHtml(item.type)}" data-id="${escapeHtml(item.id)}">
+              <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Approve</span>
+            </button>
+            <button class="btn btn-glass" data-action="rejected" data-type="${escapeHtml(item.type)}" data-id="${escapeHtml(item.id)}">
+              <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Reject</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadQueue() {
+      reviewStatus.textContent = "Loading pending submissions...";
+      reviewEmpty.hidden = false;
+      reviewEmpty.textContent = "Checking for pending submissions...";
+      const payload = await adminFetch("/api/admin/submissions?status=pending");
+      renderQueue(payload.submissions || []);
+    }
+
+    googleSignIn.addEventListener("click", () => {
+      signInWithPopup(auth, provider).catch(error => {
+        reviewStatus.textContent = error.message;
+      });
+    });
+
+    signOutButton.addEventListener("click", () => {
+      firebaseSignOut(auth);
+    });
+
+    reviewGrid.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      button.disabled = true;
+      adminFetch("/api/admin/review", {
+        method: "POST",
+        body: JSON.stringify({
+          type: button.dataset.type,
+          id: button.dataset.id,
+          status: button.dataset.action
+        })
+      })
+        .then(loadQueue)
+        .catch(error => {
+          reviewStatus.textContent = error.message;
+          button.disabled = false;
+        });
+    });
+
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
+      reviewGrid.innerHTML = "";
+      reviewEmpty.hidden = false;
+
+      if (!user) {
+        googleSignIn.hidden = false;
+        signOutButton.hidden = true;
+        pageTitle.textContent = "Private Access";
+        adminChip.textContent = "Not signed in";
+        reviewStatus.textContent = "Sign in with an approved Google account to continue.";
+        reviewEmpty.textContent = "Private access is required.";
+        return;
+      }
+
+      const email = String(user.email || "").toLowerCase();
+      googleSignIn.hidden = true;
+      signOutButton.hidden = false;
+      adminChip.textContent = email;
+
+      if (!allowedAdmins.has(email)) {
+        pageTitle.textContent = "Private Access";
+        reviewStatus.textContent = "This Google account is not approved for review access.";
+        reviewEmpty.textContent = "Use one of the approved administrator emails to access moderation.";
+        return;
+      }
+
+      pageTitle.textContent = "Review Queue";
+      loadQueue().catch(error => {
+        reviewStatus.textContent = error.message;
+      });
+    });
+  </script>
+</body>
+</html>
